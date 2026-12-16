@@ -1,0 +1,44 @@
+{
+  "Version": "1.1.0",
+  "Author": "Francisco Araujo",
+  "Name": "Weather by Francisco",
+  "Description": "Access current weather data for any location on Earth.",
+  "Icon": "assets/tabler/weather.png",
+  "Category": "Weather by Francisco",
+  "CategoryIcon": "assets/tabler/weather.png",
+  "CodePath": "plugin/app.html",
+  "Type": "JavaScript",
+  "SupportedInMultiActions": false,
+  "PrivateAPI": true,
+  "UUID": "com.ulanzi.ulanzistudio.franciscoagxweather",
+  "Actions": [
+    {
+      "Name": "Current Weather",
+      "Icon": "assets/tabler/weather.png",
+      "PropertyInspectorPath": "property-inspector/weather/inspector.html",
+      "state": 0,
+      "States": [
+        {
+          "Name": "Config",
+          "Image": "assets/tabler/weather.png"
+        }
+      ],
+      "Tooltip": "Access current weather data for any location on Earth",
+      "UUID": "com.ulanzi.ulanzistudio.franciscoagxweather.config",
+      "SupportedInMultiActions": false
+    }
+  ],
+  "OS": [
+    {
+      "Platform": "mac",
+      "MinimumVersion": "10.11"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Software": {
+    "MinimumVersion": "6.1"
+  }
+}

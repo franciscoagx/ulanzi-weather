@@ -1,0 +1,31 @@
+{
+  "Name": "Weather by Francisco",
+  "Description": "Access current weather data for any location on Earth.",
+  "Actions": [
+    {
+      "Name": "Current Weather",
+      "Tooltip": "Access current weather data for any location on Earth"
+    }
+  ],
+  "Localization": {
+    "city": "City",
+    "unit": "Unit",
+    "celsius": "Celsius",
+    "fahrenheit": "Fahrenheit",
+    "yes": "Yes",
+    "no": "No",
+    "rounding": "Rounding",
+    "fresh_rate": "Refresh Rate",
+    "rate_on_press": "On Press",
+    "rate_every_minute": "Every Minute",
+    "rate_every_ten_minutes": "Every Ten Minutes",
+    "rate_every_half_hour": "Every Half Hour",
+    "rate_per_hour": "Per Hour",
+    "theme": "Theme",
+    "theme_weather": "Weather",
+    "theme_light": "Light Mode",
+    "theme_dark": "Dark Mode",
+    "prompt": "Learn how to use this plugin",
+    "api_key": "API Key"
+  }
+}

@@ -1,0 +1,232 @@
+:root {
+  --udpi-bgcolor: #282828;
+  --udpi-background: #3D3D3D;
+  --udpi-color: #d8d8d8;
+  --udpi-borderradius: 0px;
+  --udpi-fontweight: 600;
+  --udpi-letterspacing: -0.25pt;
+}
+
+html {
+  --udpi-bgcolor: #282828;
+  --udpi-background: #3D3D3D;
+  --udpi-color: #d8d8d8;
+  --udpi-borderradius: 0px;
+  --udpi-fontweight: 600;
+  --udpi-letterspacing: -0.25pt;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  touch-action: none;
+}
+
+html,
+body {
+  font-family: 'Source Han Sans SC', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  font-size: 9pt;
+  background-color: var(--udpi-bgcolor);
+  color: #9a9a9a;
+}
+
+body {
+  height: 100%;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  margin: 0;
+  -webkit-overflow-scrolling: touch;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+.udpi-item-value,
+option,
+input,
+select {
+  font-size: 10pt;
+  font-weight: var(--udpi-fontweight);
+  letter-spacing: var(--udpi-letterspacing);
+}
+
+.win .udpi-item-value,
+.win option,
+.win input,
+.win select {
+  font-size: 11px;
+  font-style: normal;
+  letter-spacing: inherit;
+  font-weight: 100;
+}
+
+::-webkit-progress-value {
+  border-radius: 2px;
+}
+
+::-webkit-progress-bar {
+  border-radius: 3px;
+  background: var(--udpi-background);
+}
+
+::-webkit-progress-bar:active {
+  border-radius: 3px;
+  background: #222222;
+}
+
+::-webkit-progress-value:active {
+  background: #99f;
+}
+
+::-webkit-progress-inner-element {
+  background-color: transparent;
+}
+
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  -o-appearance: none;
+  appearance: none;
+  background: url(../../assets/tabler/chevron-down.svg) no-repeat 97% center / 14px;
+}
+
+select {
+  color: var(--udpi-color);
+  border: 1pt solid #303030;
+  font-size: 8pt;
+  background-color: var(--udpi-background);
+  border-radius: var(--udpi-borderradius);
+}
+
+option {
+  height: 1.5em;
+  padding: 4px;
+}
+
+.udpi-wrapper {
+  overflow-x: hidden;
+  height: 100%;
+}
+
+.udpi-item {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  min-height: 32px;
+  align-items: center;
+  margin-top: 2px;
+  max-width: 344px;
+  -webkit-user-drag: none;
+}
+
+.udpi-item:first-child {
+  margin-top: -1px;
+}
+
+.udpi-item:last-child {
+  margin-bottom: 0px;
+}
+
+.udpi-item-label{
+  line-height: 26px;
+}
+
+.udpi-item>*:not(.udpi-item-label):not(meter):not(details):not(canvas) {
+  min-height: 26px;
+  padding: 0px 4px 0px 4px;
+}
+
+.udpi-item>*:not(.udpi-item-label.empty):not(meter) {
+  min-height: 26px;
+  padding: 0px 4px 0px 4px;
+}
+
+.udpi-item-label {
+  text-align: right;
+  flex: none;
+  width: 94px;
+  padding-right: 4px;
+  font-weight: 600;
+  -webkit-user-select: none;
+}
+
+.win .udpi-item-label {
+  font-weight: normal;
+}
+
+.udpi-item-label:after {
+  content: ": ";
+}
+
+.udpi-item-value {
+  flex: 1 0 0;
+  margin-right: 14px;
+  margin-left: 4px;
+  justify-content: space-evenly;
+}
+
+input.udpi-item-value {
+  margin-left: 5px;
+}
+
+.udpi-item-value.select {
+  margin-right: 13px;
+  margin-left: 4px;
+  min-width: 220px;
+}
+
+input:focus,
+select:focus,
+option:focus {
+  outline: none;
+}
+
+input:not([type="range"]) {
+  -webkit-appearance: none;
+  background: var(--udpi-background);
+  color: var(--udpi-color);
+  font-weight: normal;
+  font-size: 9pt;
+  border: none;
+  margin-top: 2px;
+  margin-bottom: 2px;
+  min-width: 219px;
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  -webkit-box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #999999;
+  outline: 1px solid slategrey;
+  border-radius: 8px;
+}
+
+a {
+  color: #7397d2;
+}
+
+:disabled {
+  color: #993333;
+}
+
+select,
+select option {
+  color: var(--udpi-color);
+}
+
+select option:disabled {
+  color: #fd9494;
+  font-style: italic;
+}
+
+.hidden {
+  display: none !important;
+}
+form{
+  position: relative;
+}

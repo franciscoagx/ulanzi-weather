@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenWeather settings</title>
+  <link rel="stylesheet" href="../../libs/css/udpi.css">
+</head>
+<body>
+  <div class="udpi-wrapper hidden" >
+
+    <form id="property-inspector">
+
+      <div class="udpi-item" >
+        <label class="udpi-item-label" for="appId" data-localize="api_key">API Key</label>
+        <input class="udpi-item-value" type="text" id="appId" name="apiKey" placeholder="API Key" data-localize="api_key" autocomplete="off" spellcheck="false">
+
+      </div>
+
+      <div class="udpi-item" >
+        <label class="udpi-item-label" for="city" data-localize="city" >City</label>
+        <input class="udpi-item-value" type="text" id="city" name="city">
+
+      </div>
+
+      <div class="udpi-item" >
+        <label class="udpi-item-label" for="unit" data-localize="unit">Unit</label>
+        <select class="udpi-item-value select" id="unit" name="unit">
+          <option value="metric" data-localize="celsius" selected>Celsius</option>
+          <option value="imperial" data-localize="fahrenheit">Fahrenheit</option>
+        </select>
+
+      </div>
+
+      <div class="udpi-item" >
+        <label class="udpi-item-label" for="refreshRate" data-localize="fresh_rate" >Refresh Rate</label>
+        <select class="udpi-item-value select" id="refreshRate" name="refreshRate" >
+          <option value="0" data-localize="rate_on_press" selected>On Press</option>
+          <option value="4" data-localize="rate_every_minute">Every Minute</option>
+          <option value="1" data-localize="rate_every_ten_minutes" >Every Ten Minutes</option>
+          <option value="2" data-localize="rate_every_half_hour" >Every Half Hour</option>
+          <option value="3" data-localize="rate_per_hour" >Per Hour</option>
+        </select>
+
+      </div>
+
+      <div class="udpi-item" >
+        <label class="udpi-item-label" for="rounding" data-localize="rounding">Rounding</label>
+        <select class="udpi-item-value select" id="rounding" name="rounding" >
+          <option value="true" data-localize="yes" selected>Yes</option>
+          <option value="false" data-localize="no">No</option>
+        </select>
+      </div>
+
+      <div class="udpi-item" >
+        <label class="udpi-item-label" for="theme" data-localize="theme">Theme</label>
+        <select class="udpi-item-value select" id="theme" name="theme">
+          <option value="weather" data-localize="theme_weather" selected>Weather</option>
+          <option value="light" data-localize="theme_light">Light Mode</option>
+          <option value="dark" data-localize="theme_dark">Dark Mode</option>
+        </select>
+
+      </div>
+
+      <div class="udpi-item" id="help">
+        <div style="margin-left: 102px;" class="udpi-item-value">
+          <a href="https://openweathermap.org/api/current" class="clickable" data-localize="prompt">Learn how to use this plugin</a>
+        </div>
+      </div>
+
+    </form>
+
+  </div>
+
+  <script src="../../libs/js/constants.js"></script>
+  <script src="../../libs/js/eventEmitter.js"></script>
+  <script src="../../libs/js/utils.js"></script>
+  <script src="../../libs/js/ulanzideckApi.js"></script>
+
+  <script src="../../plugin/themes.js"></script>
+  <script src="./inspector.js"></script>
+
+</body>
+</html>

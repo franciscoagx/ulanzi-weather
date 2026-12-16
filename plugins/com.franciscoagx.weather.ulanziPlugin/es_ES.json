@@ -1,0 +1,31 @@
+{
+  "Name": "Clima de Francisco",
+  "Description": "Consulta el clima actual de cualquier ubicación.",
+  "Actions": [
+    {
+      "Name": "Clima actual",
+      "Tooltip": "Consulta el clima actual"
+    }
+  ],
+  "Localization": {
+    "api_key": "Clave API",
+    "city": "Ciudad",
+    "unit": "Unidad",
+    "celsius": "Celsius",
+    "fahrenheit": "Fahrenheit",
+    "yes": "Sí",
+    "no": "No",
+    "rounding": "Redondear",
+    "fresh_rate": "Frecuencia",
+    "rate_on_press": "Al pulsar",
+    "rate_every_minute": "Cada minuto",
+    "rate_every_ten_minutes": "Cada diez minutos",
+    "rate_every_half_hour": "Cada media hora",
+    "rate_per_hour": "Cada hora",
+    "theme": "Tema",
+    "theme_weather": "Según el clima",
+    "theme_light": "Modo claro",
+    "theme_dark": "Modo oscuro",
+    "prompt": "Documentación de OpenWeather"
+  }
+}
