@@ -12,13 +12,14 @@ The custom service UUID is `com.ulanzi.ulanzistudio.franciscoagxweather`. Add th
 
 ## Edit the SVGs
 
-Weather and interface artwork is stored as individual SVGs in [assets/tabler](plugins/com.franciscoagx.weather.ulanziPlugin/assets/tabler). [WeatherIcons.js](plugins/com.franciscoagx.weather.ulanziPlugin/plugin/WeatherIcons.js) maps OpenWeather condition codes to their filenames. The renderer replaces `currentColor` and the accent marker `#f5a623` with the colors from [themes.js](plugins/com.franciscoagx.weather.ulanziPlugin/plugin/themes.js). Ulanzi Studio uses the provided PNG for the Marketplace/action icon, and the weather card is rendered as PNG for the device.
+Weather and interface artwork is stored as individual SVGs in [assets/tabler](plugins/com.franciscoagx.weather.ulanziPlugin/assets/tabler). [WeatherIcons.js](plugins/com.franciscoagx.weather.ulanziPlugin/plugin/WeatherIcons.js) maps OpenWeather condition codes to their filenames. Composite SVGs keep their shapes separated. The renderer replaces `currentColor` and the accent marker `#f5a623` with weather-specific colors from [themes.js](plugins/com.franciscoagx.weather.ulanziPlugin/plugin/themes.js). Ulanzi Studio uses the provided PNG for the Marketplace/action icon, and the weather card is rendered as PNG for the device.
 
 ## Documentation and attribution
 
 - [Ulanzi Studio plugin SDK](https://github.com/UlanziTechnology/UlanziDeckPlugin-SDK)
 - [Current Weather API](https://openweathermap.org/api/current)
 - [OpenWeather condition codes](https://openweathermap.org/api/weather-conditions)
+- [Tailwind CSS color palette](https://v3.tailwindcss.com/docs/customizing-colors)
 - [Tabler Icons v3.59.0](https://github.com/tabler/tabler-icons/tree/v3.59.0) · [MIT license](plugins/com.franciscoagx.weather.ulanziPlugin/assets/tabler/LICENSE)
 - [Roboto license](plugins/com.franciscoagx.weather.ulanziPlugin/assets/fonts/LICENSE-Roboto.txt)
 

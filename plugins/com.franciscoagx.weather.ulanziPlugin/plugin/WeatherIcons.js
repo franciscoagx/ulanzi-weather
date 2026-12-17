@@ -24,6 +24,12 @@ function readWeatherIcon(name) {
 }
 
 function weatherIconUrl(svg, foreground, accent) {
-  const artwork = svg.replace(/currentColor/g, foreground).replace(/#f5a623/gi, accent);
+  // Rasterize above the display size so the Tabler strokes stay crisp.
+  const artwork = svg
+    .replace(/<svg\b[^>]*>/, tag => tag
+      .replace(/\s(?:width|height)=(?:"[^"]*"|'[^']*')/g, "")
+      .replace("<svg", '<svg width="128" height="128"'))
+    .replace(/currentColor/g, foreground)
+    .replace(/#f5a623/gi, accent);
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(artwork)}`;
 }

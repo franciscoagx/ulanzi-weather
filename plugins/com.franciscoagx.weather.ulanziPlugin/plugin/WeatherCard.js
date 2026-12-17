@@ -8,16 +8,15 @@ class WeatherCard {
     this.fonts = null;
   }
 
-  loadImage(name, themeName) {
+  loadImage(name, foreground, accent = foreground) {
     if (!name) return null;
-    const key = `${themeName}:${name}`;
+    const key = `${name}:${foreground}:${accent}`;
     if (!this.images.has(key)) {
-      // Decode the SVG once for each condition and theme.
-      const theme = WEATHER_THEMES.get(themeName);
+      // Decode each SVG once per color combination.
       if (!this.sources.has(name)) this.sources.set(name, readWeatherIcon(name));
       const image = this.sources.get(name).then(async svg => {
         if (!svg) return null;
-        const result = await Utils.loadImagePromise(weatherIconUrl(svg, theme.text, theme.iconAccent));
+        const result = await Utils.loadImagePromise(weatherIconUrl(svg, foreground, accent));
         return result.img || null;
       });
       this.images.set(key, image);
@@ -33,9 +32,20 @@ class WeatherCard {
       ]);
     }
     const themeName = normalizeWeatherTheme(view.theme);
-    const icon = view.icon ? WEATHER_ICON_NAMES[view.icon] || WEATHER_ICON_NAMES[view.icon.slice(0, 2)] : null;
-    const names = view.missing ? [view.missing === "key" ? "key" : "search"] : [icon, "temperature", "droplet"];
-    const [art] = await Promise.all([Promise.all(names.map(name => this.loadImage(name, themeName))), this.fonts]);
+    const theme = WEATHER_THEMES.get(themeName);
+    const { icon = "" } = view;
+    const appearance = conditionAppearance(icon);
+    const name = WEATHER_ICON_NAMES[icon] || WEATHER_ICON_NAMES[icon.slice(0, 2)];
+    const accent = appearance.accents[themeName === "light" ? 1 : 0];
+    const singleShape = name === "sun" || name === "moon" || name === "cloud";
+    const images = view.missing
+      ? [this.loadImage(view.missing === "key" ? "key" : "search", theme.text)]
+      : [
+          this.loadImage(name, singleShape ? accent : theme.text, accent),
+          this.loadImage("temperature", theme.metrics),
+          this.loadImage("droplet", theme.metrics),
+        ];
+    const [art] = await Promise.all([Promise.all(images), this.fonts]);
     const canvas = document.createElement("canvas");
     canvas.width = canvas.height = WEATHER_CARD_SIZE;
     const context = canvas.getContext("2d");
@@ -73,20 +83,11 @@ class WeatherCard {
   drawWeather(context, view, [art, thermometer, drop]) {
     const name = normalizeWeatherTheme(view.theme);
     const theme = WEATHER_THEMES.get(name);
-    const condition = view.icon.slice(0, 2);
-    const hasSun = view.icon === "01d" || view.icon === "02d";
-    const isClearNight = view.icon === "01n" || view.icon === "02n";
-    const colors = WEATHER_CARD_GRADIENTS[isClearNight ? "night" : condition] || WEATHER_CARD_GRADIENTS["03"];
-    this.drawBackground(context, theme.background || this.gradient(context, colors));
+    const { gradient } = conditionAppearance(view.icon);
+    this.drawBackground(context, theme.background || this.gradient(context, gradient));
 
-    if (hasSun && name === DEFAULT_WEATHER_THEME) {
-      const glow = context.createRadialGradient(150, 148, 1, 150, 148, 87);
-      glow.addColorStop(0, "rgba(255, 225, 162, 0.30)");
-      glow.addColorStop(1, "rgba(255, 225, 162, 0)");
-      context.fillStyle = glow;
-      context.fillRect(0, 0, WEATHER_CARD_SIZE, WEATHER_CARD_SIZE);
-    }
-    if (art) context.drawImage(art, 99, 102, 88, 88);
+    // Keep the icon inside its own lower-right area, clear of the temperature.
+    if (art) context.drawImage(art, 106, 112, 78, 78);
 
     context.fillStyle = theme.text;
     context.font = `700 23px ${WEATHER_CARD_FONT}`;
@@ -134,7 +135,7 @@ class WeatherCard {
 
   drawStatus(context, { missing, spanish, message, theme: name }, icon) {
     const theme = WEATHER_THEMES.get(normalizeWeatherTheme(name));
-    this.drawBackground(context, theme.background || this.gradient(context, WEATHER_CARD_GRADIENTS.setup));
+    this.drawBackground(context, theme.background || this.gradient(context, CONDITION_APPEARANCE.setup.gradient));
     context.fillStyle = theme.text;
     context.textAlign = "center";
     context.font = `700 22px ${WEATHER_CARD_FONT}`;

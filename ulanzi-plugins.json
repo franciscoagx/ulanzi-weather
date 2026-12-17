@@ -3,11 +3,11 @@
   "plugins": [
     {
       "name": "Weather by Francisco",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "uuid": "com.ulanzi.ulanzistudio.franciscoagxweather",
       "folder": "com.franciscoagx.weather.ulanziPlugin",
-      "zip": "dist/com.franciscoagx.weather-1.1.0.zip",
-      "sha256": "48202f0d7c3f146a8ad2108ba6a8ff9b09f4b3c941276d436ad24ddc4709f84f"
+      "zip": "dist/com.franciscoagx.weather-1.1.1.zip",
+      "sha256": "93cce0f4dc27e86270929a20282c92a50c4e85b90435ecd0fba3a7d96ba06316"
     }
   ]
 }
