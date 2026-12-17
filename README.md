@@ -12,7 +12,7 @@ The custom service UUID is `com.ulanzi.ulanzistudio.franciscoagxweather`. Add th
 
 ## Edit the SVGs
 
-Weather and interface artwork is stored as individual SVGs in [assets/tabler](plugins/com.franciscoagx.weather.ulanziPlugin/assets/tabler). [WeatherIcons.js](plugins/com.franciscoagx.weather.ulanziPlugin/plugin/WeatherIcons.js) maps OpenWeather condition codes to their filenames. Composite SVGs keep their shapes separated. The renderer replaces `currentColor` and the accent marker `#f5a623` with weather-specific colors from [themes.js](plugins/com.franciscoagx.weather.ulanziPlugin/plugin/themes.js). Ulanzi Studio uses the provided PNG for the Marketplace/action icon, and the weather card is rendered as PNG for the device.
+Weather and interface artwork is stored as individual SVGs in [assets/tabler](plugins/com.franciscoagx.weather.ulanziPlugin/assets/tabler). [WeatherIcons.js](plugins/com.franciscoagx.weather.ulanziPlugin/plugin/WeatherIcons.js) maps OpenWeather condition codes to their filenames. Composite icons clip the parts of the rear shape that are behind the foreground cloud. The renderer recolors `currentColor` and strokes marked with `data-weather-accent` using the weather-specific palette in [themes.js](plugins/com.franciscoagx.weather.ulanziPlugin/plugin/themes.js). The listing icon has an [editable SVG source](plugins/com.franciscoagx.weather.ulanziPlugin/assets/tabler/weather-logo.svg) and a PNG for Ulanzi Studio. Weather cards are rendered as PNG for the device.
 
 ## Documentation and attribution
 

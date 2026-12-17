@@ -36,14 +36,15 @@ class WeatherCard {
     const { icon = "" } = view;
     const appearance = conditionAppearance(icon);
     const name = WEATHER_ICON_NAMES[icon] || WEATHER_ICON_NAMES[icon.slice(0, 2)];
-    const accent = appearance.accents[themeName === "light" ? 1 : 0];
+    const shade = themeName === "light" ? 1 : 0;
+    const accent = appearance.accents[shade];
     const singleShape = name === "sun" || name === "moon" || name === "cloud";
     const images = view.missing
       ? [this.loadImage(view.missing === "key" ? "key" : "search", theme.text)]
       : [
           this.loadImage(name, singleShape ? accent : theme.text, accent),
           this.loadImage("temperature", theme.metrics),
-          this.loadImage("droplet", theme.metrics),
+          this.loadImage("droplet", CONDITION_APPEARANCE.rain.accents[shade]),
         ];
     const [art] = await Promise.all([Promise.all(images), this.fonts]);
     const canvas = document.createElement("canvas");
@@ -53,7 +54,7 @@ class WeatherCard {
     if (view.missing || view.message) {
       this.drawStatus(context, view, art[0]);
     } else {
-      this.drawWeather(context, view, art);
+      this.drawWeather(context, view, art, theme, appearance.gradient);
     }
     return canvas.toDataURL("image/png");
   }
@@ -80,14 +81,10 @@ class WeatherCard {
     return gradient;
   }
 
-  drawWeather(context, view, [art, thermometer, drop]) {
-    const name = normalizeWeatherTheme(view.theme);
-    const theme = WEATHER_THEMES.get(name);
-    const { gradient } = conditionAppearance(view.icon);
+  drawWeather(context, view, [art, thermometer, drop], theme, gradient) {
     this.drawBackground(context, theme.background || this.gradient(context, gradient));
 
-    // Keep the icon inside its own lower-right area, clear of the temperature.
-    if (art) context.drawImage(art, 106, 112, 78, 78);
+    if (art) context.drawImage(art, 99, 106, 88, 88);
 
     context.fillStyle = theme.text;
     context.font = `700 23px ${WEATHER_CARD_FONT}`;

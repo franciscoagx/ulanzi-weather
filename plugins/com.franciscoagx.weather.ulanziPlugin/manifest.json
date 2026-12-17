@@ -1,11 +1,11 @@
 {
-  "Version": "1.1.1",
+  "Version": "1.1.2",
   "Author": "Francisco Araujo",
   "Name": "Weather by Francisco",
   "Description": "Access current weather data for any location on Earth.",
-  "Icon": "assets/tabler/weather.png",
+  "Icon": "assets/tabler/weather-logo.png",
   "Category": "Weather by Francisco",
-  "CategoryIcon": "assets/tabler/weather.png",
+  "CategoryIcon": "assets/tabler/weather-logo.png",
   "CodePath": "plugin/app.html",
   "Type": "JavaScript",
   "SupportedInMultiActions": false,
@@ -14,13 +14,13 @@
   "Actions": [
     {
       "Name": "Current Weather",
-      "Icon": "assets/tabler/weather.png",
+      "Icon": "assets/tabler/weather-logo.png",
       "PropertyInspectorPath": "property-inspector/weather/inspector.html",
       "state": 0,
       "States": [
         {
           "Name": "Config",
-          "Image": "assets/tabler/weather.png"
+          "Image": "assets/tabler/weather-logo.png"
         }
       ],
       "Tooltip": "Access current weather data for any location on Earth",

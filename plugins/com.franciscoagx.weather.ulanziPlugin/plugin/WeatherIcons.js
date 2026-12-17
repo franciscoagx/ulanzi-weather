@@ -30,6 +30,7 @@ function weatherIconUrl(svg, foreground, accent) {
       .replace(/\s(?:width|height)=(?:"[^"]*"|'[^']*')/g, "")
       .replace("<svg", '<svg width="128" height="128"'))
     .replace(/currentColor/g, foreground)
-    .replace(/#f5a623/gi, accent);
+    // Keep each standalone SVG colored, and recolor only its marked accents for the active theme.
+    .replace(/<[^>]+\sdata-weather-accent=""[^>]*>/g, tag => tag.replace(/stroke="[^"]+"/, `stroke="${accent}"`));
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(artwork)}`;
 }

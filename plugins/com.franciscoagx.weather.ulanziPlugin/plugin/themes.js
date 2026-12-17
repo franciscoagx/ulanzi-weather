@@ -14,20 +14,21 @@ function normalizeWeatherTheme(theme) {
 
 // Tailwind CSS 3.4 palette. Each accent pairs a lighter shade with one for white cards.
 const CONDITION_APPEARANCE = {
-  sun:      { gradient: ["#1e40af", "#2563eb"], accents: ["#fcd34d", "#b45309"] }, // blue, amber
-  moon:     { gradient: ["#0f172a", "#3730a3"], accents: ["#a5b4fc", "#4338ca"] }, // slate/indigo, indigo
+  sun:      { gradient: ["#195cae", "#538fc3"], accents: ["#fcd34d", "#b45309"] }, // original daytime blue, amber
+  moon:     { gradient: ["#0f172a", "#3730a3"], accents: ["#ede9fe", "#7c3aed"] }, // slate/indigo, violet
   clouds:   { gradient: ["#1e293b", "#475569"], accents: ["#cbd5e1", "#475569"] }, // slate
-  rain:     { gradient: ["#0c4a6e", "#0369a1"], accents: ["#7dd3fc", "#0369a1"] }, // sky
-  storm:    { gradient: ["#2e1065", "#5b21b6"], accents: ["#c4b5fd", "#6d28d9"] }, // violet
-  snow:     { gradient: ["#164e63", "#0e7490"], accents: ["#a5f3fc", "#0e7490"] }, // cyan
-  mist:     { gradient: ["#134e4a", "#0f766e"], accents: ["#5eead4", "#0f766e"] }, // teal
+  overcast: { gradient: ["#1e293b", "#475569"], accents: ["#cbd5e1", "#64748b"] }, // slate
+  rain:     { gradient: ["#0c4a6e", "#0369a1"], accents: ["#bfdbfe", "#2563eb"] }, // sky, blue
+  storm:    { gradient: ["#2e1065", "#5b21b6"], accents: ["#fde047", "#a16207"] }, // violet, yellow
+  snow:     { gradient: ["#164e63", "#0e7490"], accents: ["#f0f9ff", "#0284c7"] }, // cyan, sky
+  mist:     { gradient: ["#18181b", "#52525b"], accents: ["#d1d5db", "#4b5563"] }, // zinc, gray
   setup:    { gradient: ["#1e293b", "#475569"], accents: ["#cbd5e1", "#475569"] },
 };
 
 const CONDITION_GROUPS = {
   "01d": "sun", "01n": "moon",
   "02d": "sun", "02n": "moon",
-  "03": "clouds", "04": "clouds",
+  "03": "clouds", "04": "overcast",
   "09": "rain", "10": "rain",
   "11": "storm", "13": "snow", "50": "mist",
 };
